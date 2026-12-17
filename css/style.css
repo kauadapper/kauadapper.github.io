@@ -290,7 +290,9 @@ main:focus { outline: none; }
 
 /* ============ Carrossel de projetos ============ */
 .carousel__viewport {
-  overflow: hidden; overflow: clip; padding: 0.75rem 0 4rem; margin-bottom: -2.5rem;
+  /* Folga embaixo para a sombra do card central (≈ 90px) não ser cortada; a margem negativa
+     compensa, mantendo os controles no mesmo lugar */
+  overflow: hidden; overflow: clip; padding: 0.75rem 0 7.5rem; margin-bottom: -6rem;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
@@ -335,6 +337,7 @@ main:focus { outline: none; }
   background: var(--bg); opacity: var(--dim, 0); transition: opacity var(--c-dur) var(--c-ease);
 }
 .slide[data-pos="0"] .slide__link { box-shadow: 0 40px 90px -40px rgba(131, 33, 97, 0.75); }
+:root[data-theme="light"] .slide[data-pos="0"] .slide__link { box-shadow: 0 36px 80px -36px rgba(131, 33, 97, 0.45); }
 .slide[data-pos="0"] .slide__link:hover { border-color: rgba(218, 65, 103, 0.5); }
 .slide__img { aspect-ratio: 808 / 632; overflow: hidden; background: var(--plum); }
 .slide__img img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform 1s var(--c-ease); }
@@ -363,7 +366,7 @@ main:focus { outline: none; }
 }
 .carousel__dots button[aria-current="true"]::before { width: 20px; background: var(--accent); }
 
-.more { margin-top: 2.5rem; }
+.more { position: relative; z-index: 1; margin-top: 2.5rem; }
 .all-projects { margin-top: 4rem; }
 .all-projects__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.5rem; }
 
