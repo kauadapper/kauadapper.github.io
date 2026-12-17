@@ -192,7 +192,8 @@ main:focus { outline: none; }
   border-color: var(--border);
 }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-.nav__logo img { height: 34px; width: auto; }
+.nav__logo { display: inline-flex; align-items: center; }
+.nav__logo img { height: 26px; width: auto; }
 .nav__links { display: flex; align-items: center; gap: 2rem; font-size: 0.95rem; }
 .nav__links a:not(.btn) { color: var(--muted); transition: color 0.2s; }
 .nav__links a:not(.btn):hover { color: var(--text-strong); }
